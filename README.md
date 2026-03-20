@@ -11,7 +11,9 @@ Este repositorio fue desarrollado para el **Módulo 6** del curso de Fullstack, 
 - **Arquitectura desacoplada**: Frontend estático que consume una API REST modular.
 - **Persistencia JSON**: Manejo de datos (`productos.json`, `ventas.json`) mediante el módulo `fs` de Node.js.
 - **Lógica de Inventario**: Validación de stock en tiempo real y actualización automática tras cada venta.
-- **Aesthetic Neon Sunset**: Diseño inspirado en el *Avalon Hotel Miami* con efectos de Glassmorphism, animaciones CSS personalizadas y paleta de colores vibrantes.
+- **Controles de Carrito**: Gestión avanzada de cantidades (+/-) directamente en el carrito con sincronización de inventario.
+- **Aesthetic Neon Sunset**: Diseño inspirado en el *Avalon Hotel Miami* con efectos de Glassmorphism, animaciones CSS y paleta de colores vibrantes.
+- **UX Optimizada**: Auto-scroll inteligente al carrito, etiquetas de stock de alto contraste y notificaciones (toasts) personalizadas.
 - **Gestión de Ventas**: Registro de transacciones con identificadores únicos generados mediante `uuid`.
 
 ## 🛠️ Stack Tecnológico
