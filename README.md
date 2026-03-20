@@ -1,60 +1,68 @@
-# MiniShop - Aplicación Web Académica
+# AVALON — Premium Store (Modular Backend REST)
 
-Este proyecto es una pequeña aplicación web interactiva desarrollada con **Node.js** y **Express**, diseñada para demostrar el uso de plantillas dinámicas con **Handlebars**.
+![AVALON Miami Neon Sunset Aesthetic](https://images.unsplash.com/photo-1514361892635-6b07e31e75f9?q=80&w=1200&auto=format&fit=crop)
 
-La aplicación ha sido mejorada con un diseño moderno, profesional y responsive, integrando efectos de **Glastumorfismo** y una tipografía premium para una experiencia de usuario superior.
+**AVALON** es una sofisticada plataforma de e-commerce inspirada en el distrito Art Deco de Miami. Este proyecto demuestra la implementación de un **Backend RESTful** robusto con **Node.js** y **Express**, utilizando persistencia en el servidor mediante el sistema de archivos (**File System**) y una interfaz de usuario dinámica construida con **TailwindCSS**.
 
-## 🚀 Tecnologías Utilizadas
+Este repositorio fue desarrollado para el **Módulo 6** del curso de Fullstack, integrando manejo de estados HTTP, lógica de inventario asíncrona y una estética visual de alto impacto (Neon Sunset).
 
-- **Backend**: [Node.js](https://nodejs.org/) & [Express](https://expressjs.com/)
-- **Motor de Plantillas**: [Handlebars](https://handlebarsjs.com/)
-- **Estilos**: Vanilla CSS (Moderno & Responsive)
-- **Tipografía**: Inter (vía Google Fonts)
-- **Imágenes**: Unsplash (Dynamic URLs)
+## ✨ Características Principales
+
+- **Arquitectura desacoplada**: Frontend estático que consume una API REST modular.
+- **Persistencia JSON**: Manejo de datos (`productos.json`, `ventas.json`) mediante el módulo `fs` de Node.js.
+- **Lógica de Inventario**: Validación de stock en tiempo real y actualización automática tras cada venta.
+- **Aesthetic Neon Sunset**: Diseño inspirado en el *Avalon Hotel Miami* con efectos de Glassmorphism, animaciones CSS personalizadas y paleta de colores vibrantes.
+- **Gestión de Ventas**: Registro de transacciones con identificadores únicos generados mediante `uuid`.
+
+## 🛠️ Stack Tecnológico
+
+- **Servidor**: Node.js & Express
+- **Persistencia**: File System (fs.promises)
+- **Frontend**: HTML5, Vanilla JavaScript, TailwindCSS v3 (CDN)
+- **Tipografía**: Orbitron & Space Grotesk (Google Fonts)
+- **ID Generation**: UUID v4
 
 ## 📁 Estructura del Proyecto
 
 ```text
-_pequena_aplicacion_web_/
-├── public/                 # Archivos estáticos (CSS, Imágenes)
-│   ├── css/
-│   │   └── style.css       # Estilos modernos de la aplicación
-│   └── img/                # Imágenes locales
-├── views/                  # Plantillas Handlebars
-│   ├── layouts/
-│   │   └── main.handlebars # Layout principal (HTML Shell)
-│   ├── partials/           # Componentes reutilizables (Navbar, Footer)
-│   ├── home.handlebars     # Página principal con el grid de productos
-│   ├── about.handlebars    # Información sobre la tienda
-│   ├── contact.handlebars  # Formulario de contacto
-│   └── success.handlebars  # Mensaje de confirmación
-├── app.js                  # Lógica del servidor y rutas
-├── package.json            # Dependencias y scripts
-└── README.md               # Documentación del proyecto
+_tienda_portafolio_/
+├── data/
+│   ├── productos.json      # Catálogo con stock e IDs
+│   └── ventas.json         # Historial de transacciones
+├── public/                 # Frontend estático (AVALON)
+│   ├── index.html          # Interfaz principal (TailwindCSS)
+│   ├── js/
+│   │   └── main.js         # Lógica de consumo API y Carrito
+│   └── css/
+│       └── style.css       # Estilos base adicionales
+├── server.js               # API RESTful y Servidor estático
+├── package.json            # Scripts y Dependencias (express, uuid)
+└── README.md               # Documentación
 ```
 
-## 🛠️ Instalación y Ejecución
+## 🚀 Instalación y Ejecución
 
-1. **Clonar o descargar** el repositorio.
-2. Abre una terminal en la carpeta raíz del proyecto.
-3. Instala las dependencias:
+1. **Clona** el repositorio o descarga los archivos.
+2. Instala las dependencias:
    ```bash
    npm install
    ```
-4. Inicia el servidor:
+3. Inicia el servidor de desarrollo:
    ```bash
-   node app.js
+   npm start
    ```
-5. Abre tu navegador y visita: `http://localhost:3000`
+4. Navega a `http://localhost:3000` para vivir la experiencia AVALON.
 
-## ✨ Características Principales
+## 🔌 Endpoints de la API
 
-- **Dashboard de Productos**: Los productos se muestran en un grid dinámico con tarjetas estilizadas.
-- **Badge de Disponibilidad**: Indica visualmente si un producto está en stock o agotado.
-- **Navegación Intuitiva**: Menú superior fijo con efecto Blur (Glassmorphism).
-- **Formulario de Contacto**: Formulario funcional que procesa datos vía POST y muestra una respuesta personalizada.
-- **Manejo de Errores**: Página personalizada para errores 404 (rutas no encontradas).
-- **Filtros Personalizados**: Uso de Helpers de Handlebars para transformaciones de texto (Mayúsculas).
+| Método | Ruta | Descripción |
+|---|---|---|
+| `GET` | `/productos` | Obtiene lista de productos y stock |
+| `POST` | `/producto` | Crea un nuevo producto (JSON payload) |
+| `PUT` | `/producto` | Actualiza un producto existente |
+| `DELETE` | `/producto` | Elimina un producto por ID |
+| `GET` | `/ventas` | Retorna el historial de ventas |
+| `POST` | `/venta` | Procesa compra y descuenta inventario |
 
 ---
-*Este proyecto fue desarrollado como parte de una tarea académica para el módulo de Fullstack.*
+*Desarrollado como Proyecto de Portafolio - Módulo 6 del programa Fullstack.*
