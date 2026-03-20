@@ -249,8 +249,12 @@
     <div id="toast-container" class="fixed top-24 right-4 z-[60] flex flex-col gap-3 pointer-events-none"></div>
 
     <!-- Cart Section -->
-    <section id="cart-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 hidden">
-        <div class="glass-card rounded-2xl p-6 sm:p-8 border border-avalon-border/50 animate-slide-up">
+    <section id="cart-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 hidden scroll-mt-24">
+        <div class="rounded-2xl p-6 sm:p-8 border border-neon-pink/40 bg-slate-800 shadow-[0_0_60px_rgba(255,45,123,0.15)] animate-slide-up relative overflow-hidden">
+            <!-- Subtle background glow -->
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-neon-pink/20 rounded-full blur-[100px]"></div>
+            
+            <div class="relative z-10">
             <div class="flex items-center gap-3 mb-6">
                 <div class="w-8 h-8 rounded-lg bg-neon-pink/20 flex items-center justify-center">
                     <svg class="w-4 h-4 text-neon-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

@@ -7,7 +7,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('cart-tgl').addEventListener('click', (e) => {
         e.preventDefault();
         const sec = document.getElementById('cart-section');
-        sec.classList.toggle('hidden');
+        // If it's closed, open it and scroll. If it's open, just scroll to it (don't close on first click if visible)
+        if (sec.classList.contains('hidden')) {
+            sec.classList.remove('hidden');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            // Already open? Scroll to it.
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
     });
 
     document.getElementById('checkout-btn').addEventListener('click', procesarCompra);
@@ -53,8 +60,8 @@ function renderProductos() {
                 <img src="${prod.imagen}" alt="${prod.nombre}"
                      class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                 ${inStock
-                    ? `<span class="absolute top-3 right-3 z-10 text-[10px] font-display font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30 backdrop-blur-sm">Stock ${prod.stock}</span>`
-                    : `<span class="absolute top-3 right-3 z-10 text-[10px] font-display font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-red-500/20 text-red-400 border border-red-500/30 backdrop-blur-sm">Agotado</span>`
+                    ? `<span class="absolute top-3 right-3 z-10 text-[10px] font-display font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-neon-cyan text-avalon-black shadow-[0_0_15px_rgba(0,245,255,0.5)]">Stock ${prod.stock}</span>`
+                    : `<span class="absolute top-3 right-3 z-10 text-[10px] font-display font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-red-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.5)]">Agotado</span>`
                 }
             </div>
 
@@ -95,12 +102,35 @@ function agregarAlCarrito(id) {
     showToast(`${prod.nombre} agregado al carrito`, 'success');
     renderCarrito();
 
-    // Auto-open cart
-    document.getElementById('cart-section').classList.remove('hidden');
+    // Auto-open cart and scroll
+    const cartSec = document.getElementById('cart-section');
+    cartSec.classList.remove('hidden');
+    cartSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function eliminarDelCarrito(id) {
     carrito = carrito.filter(c => c.id !== id);
+    renderCarrito();
+    showToast('Producto eliminado del carrito', 'info');
+}
+
+function actualizarCantidad(id, delta) {
+    const item = carrito.find(c => c.id === id);
+    if (!item) return;
+
+    const nuevaCant = item.cantidad + delta;
+
+    if (nuevaCant <= 0) {
+        eliminarDelCarrito(id);
+        return;
+    }
+
+    if (delta > 0 && nuevaCant > item.stockMax) {
+        showToast('Stock máximo alcanzado', 'warn');
+        return;
+    }
+
+    item.cantidad = nuevaCant;
     renderCarrito();
 }
 
@@ -118,15 +148,26 @@ function renderCarrito() {
             count += item.cantidad;
 
             const row = document.createElement('div');
-            row.className = 'flex items-center justify-between gap-4 py-4 border-b border-avalon-border/30 animate-fade-in';
+            row.className = 'flex items-center justify-between gap-4 py-4 border-b border-avalon-border/30 animate-fade-in group/item';
             row.innerHTML = `
                 <div class="flex-1 min-w-0">
                     <p class="font-body font-semibold text-white truncate">${item.nombre}</p>
-                    <p class="text-sm text-gray-500 mt-1">$${item.precio} × ${item.cantidad}</p>
+                    <p class="text-sm text-gray-500 mt-1">$${item.precio} unidad</p>
                 </div>
-                <p class="font-display text-lg font-bold text-neon-cyan tracking-wider shrink-0">$${sub}</p>
-                <button onclick="eliminarDelCarrito('${item.id}')"
-                    class="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors duration-200 text-sm">✕</button>
+                
+                <div class="flex items-center gap-3 bg-avalon-black/40 px-3 py-1.5 rounded-lg border border-avalon-border/50">
+                    <button onclick="actualizarCantidad('${item.id}', -1)" 
+                        class="w-6 h-6 flex items-center justify-center rounded bg-avalon-border/50 text-gray-400 hover:text-neon-pink hover:bg-neon-pink/10 transition-colors">-</button>
+                    <span class="font-display text-sm font-bold w-4 text-center text-white">${item.cantidad}</span>
+                    <button onclick="actualizarCantidad('${item.id}', 1)" 
+                        class="w-6 h-6 flex items-center justify-center rounded bg-avalon-border/50 text-gray-400 hover:text-neon-cyan hover:bg-neon-cyan/10 transition-colors">+</button>
+                </div>
+
+                <div class="text-right shrink-0">
+                    <p class="font-display text-lg font-bold text-neon-cyan tracking-wider">$${sub}</p>
+                    <button onclick="eliminarDelCarrito('${item.id}')"
+                        class="text-[10px] uppercase tracking-widest text-red-400/50 hover:text-red-400 transition-colors mt-1">Eliminar</button>
+                </div>
             `;
             container.appendChild(row);
         });
