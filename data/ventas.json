@@ -30,5 +30,18 @@
       }
     ],
     "total": 65
+  },
+  {
+    "id": "22a06db4-dde6-4226-989e-663229d0b316",
+    "fecha": "2026-03-20T07:49:22.408Z",
+    "detalle": [
+      {
+        "id": "prod-1",
+        "nombre": "Camiseta Básica",
+        "precio": 15,
+        "cantidad": 18
+      }
+    ],
+    "total": 270
   }
 ]

@@ -68,7 +68,7 @@ function renderProductos() {
             <!-- Info -->
             <div class="p-5 flex flex-col gap-3">
                 <h3 class="font-body font-semibold text-white text-lg leading-tight group-hover:text-neon-pink transition-colors duration-300">${prod.nombre}</h3>
-                <p class="font-display text-2xl font-bold tracking-wider text-neon-cyan">$${prod.precio}</p>
+                <p class="font-display text-2xl font-bold tracking-wider text-neon-cyan">$${Number(prod.precio).toLocaleString('es-CL')}</p>
                 ${inStock
                     ? `<button onclick="agregarAlCarrito('${prod.id}')"
                          class="btn-neon w-full py-3 rounded-xl font-display text-xs tracking-[0.2em] font-bold text-white uppercase mt-auto">
@@ -152,7 +152,7 @@ function renderCarrito() {
             row.innerHTML = `
                 <div class="flex-1 min-w-0">
                     <p class="font-body font-semibold text-white truncate">${item.nombre}</p>
-                    <p class="text-sm text-gray-500 mt-1">$${item.precio} unidad</p>
+                    <p class="text-sm text-gray-500 mt-1">$${Number(item.precio).toLocaleString('es-CL')} unidad</p>
                 </div>
                 
                 <div class="flex items-center gap-3 bg-avalon-black/40 px-3 py-1.5 rounded-lg border border-avalon-border/50">
@@ -164,9 +164,10 @@ function renderCarrito() {
                 </div>
 
                 <div class="text-right shrink-0">
-                    <p class="font-display text-lg font-bold text-neon-cyan tracking-wider">$${sub}</p>
+                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Subtotal</p>
+                    <p class="font-display text-lg font-bold text-neon-cyan tracking-wider">$${sub.toLocaleString()}</p>
                     <button onclick="eliminarDelCarrito('${item.id}')"
-                        class="text-[10px] uppercase tracking-widest text-red-400/50 hover:text-red-400 transition-colors mt-1">Eliminar</button>
+                        class="text-[10px] uppercase tracking-widest text-red-500/60 hover:text-red-400 transition-colors mt-2 underline decoration-red-500/20 underline-offset-4">Eliminar</button>
                 </div>
             `;
             container.appendChild(row);
@@ -179,7 +180,12 @@ function renderCarrito() {
     badge.classList.toggle('scale-0', count === 0);
     badge.classList.toggle('scale-100', count > 0);
 
-    document.getElementById('cart-total').textContent = `$${total}`;
+    const iva = total * 0.19;
+    const finalTotal = total + iva;
+
+    document.getElementById('cart-subtotal').textContent = `$${total.toLocaleString('es-CL')}`;
+    document.getElementById('cart-iva').textContent = `$${Math.round(iva).toLocaleString('es-CL')}`;
+    document.getElementById('cart-total').textContent = `$${Math.round(finalTotal).toLocaleString('es-CL')}`;
     document.getElementById('checkout-btn').disabled = carrito.length === 0;
 }
 
